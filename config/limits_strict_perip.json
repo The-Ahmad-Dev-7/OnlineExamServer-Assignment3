@@ -1,0 +1,13 @@
+{
+  "_comment": "DELIBERATELY NAIVE per-IP limit for experiment E7: shows how a strict per-IP connection cap locks out a whole NAT-ed lab. Do not use in production.",
+  "max_conns": 2500,
+  "max_inflight": 1000,
+  "ip_prelogin_conns": 10,
+  "ip_login_rate": 2,
+  "ip_login_burst": 5,
+  "token_conns": 2,
+  "token_rate": 5,
+  "token_burst": 20,
+  "login_deadline": 10.0,
+  "limits_enabled": true
+}

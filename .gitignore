@@ -1,0 +1,17 @@
+# runtime data and results
+data/
+results/
+*.db
+*.db-wal
+*.db-shm
+exam.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# captures
+*.pcap
+*.pcapng

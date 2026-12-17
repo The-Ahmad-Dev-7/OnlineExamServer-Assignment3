@@ -1,0 +1,30 @@
+#!/bin/sh
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs tmpfs /run
+mount -t tmpfs tmpfs /tmp
+exec </dev/console >/dev/console 2>&1
+export PYTHONPATH=/app PYTHONDONTWRITEBYTECODE=1
+cd /app
+modprobe virtio_pci || true
+modprobe virtio_rng || true
+echo GUEST_READY
+(
+  while sleep 35; do
+    echo "guest progress: $(ls /evidence | tr '\n' ' ')"
+    tail -c 180 /evidence/run.log
+    echo
+  done
+) >/dev/console 2>&1 &
+progress_pid=$!
+mkdir -p /evidence
+sh /app/run_linux.sh >/evidence/run.log 2>&1
+echo $? >/evidence/exit-code
+kill "$progress_pid" 2>/dev/null || true
+sync
+echo BEGIN_EVIDENCE
+tar czf - -C /evidence . | base64
+echo END_EVIDENCE
+poweroff -f

@@ -1,0 +1,54 @@
+# Isolated exam lab network.
+#
+#   lab      10.10.0.11            ONE address = 1,000 students behind NAT
+#   hostel   10.10.0.32 - .47      16 addresses (home broadband)
+#   mobile   10.10.0.48 - .63      16 addresses (mobile data)
+#   server   10.10.0.2
+#
+# "internal: true" means the network has NO route to the internet or to the
+# university network. All attack experiments stay inside it.
+#
+# The containers are privileged only so that tc and sysctl (net.core.somaxconn,
+# net.ipv4.tcp_syncookies, ...) can be changed inside their own network
+# namespace. They do not change the host's settings.
+
+x-node: &node
+  build: .
+  image: examlab:latest
+  privileged: true
+  volumes:
+    - ..:/app
+  ulimits:
+    nofile: { soft: 65536, hard: 65536 }
+
+services:
+  server:
+    <<: *node
+    container_name: exam-server
+    hostname: server
+    networks: { examnet: { ipv4_address: 10.10.0.2 } }
+
+  lab:
+    <<: *node
+    container_name: exam-lab
+    hostname: lab
+    networks: { examnet: { ipv4_address: 10.10.0.11 } }
+
+  hostel:
+    <<: *node
+    container_name: exam-hostel
+    hostname: hostel
+    networks: { examnet: { ipv4_address: 10.10.0.32 } }
+
+  mobile:
+    <<: *node
+    container_name: exam-mobile
+    hostname: mobile
+    networks: { examnet: { ipv4_address: 10.10.0.48 } }
+
+networks:
+  examnet:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.0.0/24

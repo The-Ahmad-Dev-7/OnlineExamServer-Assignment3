@@ -1,0 +1,23 @@
+{
+  "commit": "6ce6320f4402da5a2f8edd2c1d54c1fe81e37708",
+  "git_blobs": {
+    ".dockerignore": "17bbca4a57fbe9907d4cdaff9b885c8a394d31df",
+    "client.py": "3144840ee50eb53ad5c88c72b3db1cf9dfd76555",
+    "config.py": "e494ef047084e6faeeb3a352a4b41daceb292acc",
+    "limits.py": "2b70a2b926a7f0bed1cb657ec5f5532861210e8a",
+    "metrics.py": "fceaad5eae62349de6134cec03934a0c4f6bbc89",
+    "protocol.py": "3dd54529dadb05a198ca989165aea159144a80be",
+    "server_async.py": "199f6a0670148809dfb3da1b021802deaabcd969",
+    "server_common.py": "3cf2e45a522274d986865bc5b44999c2c28d53ce",
+    "server_threaded.py": "6dd7097d5c84f2bb7da516262fa392460924a35e",
+    "service.py": "0442aecd9ecb7df77bf54b35c032f52d2fa98984",
+    "session.py": "9d215e836ed805186a21adccbc13e09fb12ff674",
+    "store.py": "5e913a000254e4bbab752646dce628e8ee017907",
+    "tests/helpers.py": "48a1c4e9d64e7b3daf1492d453cea4e7995c5ff3",
+    "tests/test_crash_recovery.py": "6d827509144ab69a4297554161635c50a24d7322",
+    "tests/test_limits.py": "e17929d0c60aa900925531c66f929c9e03eafb79",
+    "tests/test_protocol.py": "21dbb6c2c60f40dfe30b2c32ca3fa1f7506680a3",
+    "tests/test_servers.py": "7617686eadc067d7e436ca178925c607e8bd38d7",
+    "tests/test_store.py": "e6572d63ee59d7bf997bcd8df634e3c2fa954444"
+  }
+}

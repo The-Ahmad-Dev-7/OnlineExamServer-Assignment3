@@ -1,0 +1,17 @@
+{
+  "_comment": "NAT-aware limits. Pre-login limits are per-IP and loose so a whole lab can connect; post-login limits are per-session-token and strict. See server/limits.py.",
+  "max_conns": 2500,
+  "max_inflight": 1000,
+  "store_high_water": 4000,
+
+  "ip_prelogin_conns": 400,
+  "ip_login_rate": 150,
+  "ip_login_burst": 500,
+
+  "token_conns": 2,
+  "token_rate": 5,
+  "token_burst": 20,
+
+  "login_deadline": 10.0,
+  "limits_enabled": true
+}

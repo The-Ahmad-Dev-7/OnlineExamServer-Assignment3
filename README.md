@@ -1,6 +1,6 @@
 # Scalable Online-Exam Server — Assignment 3
 
-> **Public repository edition:** This repository contains the project source, tests, documentation, figures, and selected benchmark summaries. Original submission PDFs, registration IDs, and bulk raw runtime results (including databases, packet captures, and detailed logs) are intentionally not published. References to those files describe the complete original assignment archive. Use the provided experiment runners to regenerate raw results in a new directory.
+> **Public repository edition:** This repository contains the project source, tests, documentation, figures, and benchmark summaries presented in the technical documentation and figures. Original submission PDFs, registration IDs, and archived benchmark data (including raw and tabular run records, databases, packet captures, system telemetry, and detailed logs) are intentionally not published. References to those files describe the complete original assignment archive. Use the provided experiment runners to regenerate raw results in a new directory.
 
 Transport-layer design, load testing and hardening of a TCP exam server for
 ~2,000 concurrent students.
