@@ -12,6 +12,50 @@ model, and the correctness checker.
 
 ---
 
+## Start here — instructor quick demo
+
+Clone the public repository and run from the project root. **Python 3.10+ is
+the only requirement** for this demonstration; SQLite and the network client
+are part of Python's standard library. No external database, `.env` file,
+Docker, or existing benchmark results are required.
+
+```sh
+git clone https://github.com/The-Ahmad-Dev-7/OnlineExamServer-Assignment3.git
+cd OnlineExamServer-Assignment3
+python quick_demo.py
+```
+
+On Linux/macOS, use `python3` in place of `python` if necessary. On Windows,
+`py -3 quick_demo.py` also works if the `python` command is not available.
+The demo starts V1 (threaded) and V3 (asyncio) sequentially on localhost, runs
+five simulated students through LOGIN, paper download, SAVE and SUBMIT on each,
+then shuts down the servers and validates workload completion and SQLite
+durability. It normally takes about 25–35 seconds. A successful run prints two
+PASS messages and writes new reports under `results/quick-demo-*/v1/` and
+`results/quick-demo-*/v3/`. Use `python quick_demo.py --version v3` for only
+the asyncio server. This small demo is not a capacity benchmark.
+
+Run the primary unit and regression suite:
+
+```sh
+python -m unittest discover -s tests -t . -v
+```
+
+For full experiment reproduction and graphs, first install the optional
+dependencies into your chosen Python environment:
+
+```sh
+python -m pip install -r requirements.txt
+```
+
+Then follow sections 3–5. The Windows PowerShell and Linux Bash suites generate
+new outputs rather than requiring the archived results. Docker and instructor-
+supervised security/network experiments are optional and separate from the
+local demo. The historical `benchmark-build/` snapshot has its own test
+command in its README.
+
+---
+
 ## 1. What is where
 
 ```
@@ -61,7 +105,7 @@ project is on D:, this keeps the environment there too.
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install numpy matplotlib
+python -m pip install -r requirements.txt
 ```
 
 ## 3. Quick start on Windows (one machine, no Docker)
@@ -170,8 +214,9 @@ and unshaped. The five repetitions in
 trials, collected before the later V1-only Windows shutdown fix. The four-client
 V1 confirmation in `results/v1-shutdown-confirm-20261213-220828` is later
 functional evidence for clean Windows shutdown, not a performance repetition.
-All original result folders remain preserved; read `results/README.md` and
-`docs/experimental_evidence.md` before comparing them.
+The original result folders are retained in the separate assignment archive, not
+in this public checkout; read `results/README.md` and `docs/experimental_evidence.md`
+before comparing them.
 
 To reproduce the new non-E5 local validation without rerunning the completed
 E5 campaign, use a fresh root and the selected experiment modules directly:

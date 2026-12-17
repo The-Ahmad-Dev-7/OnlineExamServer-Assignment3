@@ -63,6 +63,8 @@ try {
     Push-Location $ProjectRoot
     $locationPushed = $true
 
+    Write-Host "Checking graph dependencies. If missing, run: python -m pip install -r requirements.txt"
+    Invoke-Python @("-c", "import numpy, matplotlib")
     Write-Host "== Unit and regression tests =="
     Invoke-Python @("-m", "unittest", "discover", "-s", "tests", "-t", ".", "-q")
 

@@ -18,6 +18,10 @@ if [[ -e "$OUT_ROOT" ]]; then
   echo "output path already exists; choose a new output directory: $OUT_ROOT" >&2
   exit 1
 fi
+if ! python3 -c 'import numpy, matplotlib' >/dev/null 2>&1; then
+  echo "Graphing dependencies are missing. Run: python3 -m pip install -r requirements.txt" >&2
+  exit 1
+fi
 mkdir -p "$OUT_ROOT"
 
 echo "raising file-descriptor limit (load generator opens thousands of sockets)"
@@ -37,7 +41,7 @@ esac
 for E in $EXPERIMENTS; do
   echo "== $E (profile=$PROFILE reps=$REPS) =="
   python3 -m experiments.experiments "$E" --profile "$PROFILE" --reps "$REPS" --out "$OUT_ROOT/$E"
-  python3 -m analysis.process --dir "$OUT_ROOT/$E" || true
+  python3 -m analysis.process --dir "$OUT_ROOT/$E"
 done
 
 echo "== analytical model (edit inputs to match your measurements) =="
